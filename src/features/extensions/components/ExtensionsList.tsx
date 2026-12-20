@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Button from "@/shared/components/buttons/button";
+import Button from "@/shared/components/buttons/Button";
 import { initialExtensions } from "../extensions";
-import ExtensionCard from "./extension-card";
+import ExtensionCard from "./ExtensionCard";
 
 const filters = ["All", "Active", "Inactive"] as const;
 

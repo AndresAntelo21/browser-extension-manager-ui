@@ -1,4 +1,4 @@
-import Button from "@/shared/components/buttons/button";
+import Button from "@/shared/components/buttons/Button";
 import type { Extension } from "../extensions";
 
 type Props = {

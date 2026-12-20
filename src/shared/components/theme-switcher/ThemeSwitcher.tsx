@@ -1,6 +1,6 @@
 import { useTheme } from "@/shared/hooks/use-theme";
-import Moon from "@/shared/ui/themes-icons/moon";
-import Sun from "@/shared/ui/themes-icons/sun";
+import Moon from "@/shared/ui/themes-icons/Moon";
+import Sun from "@/shared/ui/themes-icons/Sun";
 
 export default function ThemeSwitcher() {
   const { changeTheme, theme } = useTheme();

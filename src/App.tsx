@@ -1,5 +1,5 @@
-import ExtensionsList from "@/features/extensions/components/extensions-list";
-import Topbar from "@/shared/components/topbar/topbar";
+import ExtensionsList from "@/features/extensions/components/ExtensionsList";
+import Topbar from "@/shared/components/topbar/Topbar";
 
 export default function App() {
   return (

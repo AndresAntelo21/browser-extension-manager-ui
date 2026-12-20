@@ -1,5 +1,5 @@
-﻿import ThemeSwitcher from "@/shared/components/theme-switcher/theme-switcher";
-import Logo from "@/shared/ui/logo/logo";
+﻿import ThemeSwitcher from "@/shared/components/theme-switcher/ThemeSwitcher";
+import Logo from "@/shared/ui/logo/Logo";
 
 export default function Topbar() {
   return (
