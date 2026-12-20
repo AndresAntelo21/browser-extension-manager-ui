@@ -3,7 +3,6 @@ export function getItem<T>(key: string): T | null {
     const item = localStorage.getItem(key);
     return item ? JSON.parse(item) : null;
   } catch {
-    localStorage.removeItem(key);
     return null;
   }
 }
@@ -13,9 +12,17 @@ export function getItemOrDefault<T>(key: string, defaultValue: T): T {
 }
 
 export function setItem<T>(key: string, value: T) {
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Keep the in-memory state when storage is blocked or full.
+  }
 }
 
 export function removeItem(key: string) {
-  localStorage.removeItem(key);
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Storage may be inaccessible even for deletion.
+  }
 }

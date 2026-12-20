@@ -1,4 +1,4 @@
-import { getItemOrDefault, setItem } from "@/shared/lib/local-storage";
+import { getItem, setItem } from "@/shared/lib/local-storage";
 import { useEffect, useState } from "react";
 
 export type SupportedThemes = "light" | "dark";
@@ -6,7 +6,7 @@ export type SupportedThemes = "light" | "dark";
 const themeKey = "theme" as const;
 
 export function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme());
+  const [theme, setTheme] = useState<SupportedThemes>(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -24,7 +24,8 @@ export function useTheme() {
   }
 
   function getInitialTheme() {
-    return getItemOrDefault<SupportedThemes>(themeKey, getSystemTheme());
+    const saved = getItem<unknown>(themeKey);
+    return saved === "light" || saved === "dark" ? saved : getSystemTheme();
   }
 
   return { theme, changeTheme, getSystemTheme };
