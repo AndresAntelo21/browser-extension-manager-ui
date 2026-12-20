@@ -9,7 +9,7 @@ export default function ThemeSwitcher() {
       aria-label={
         theme === "light" ? "Switch to dark theme" : "Switch to light theme"
       }
-      className="rounded-12 bg-secondary flex size-12.5 items-center justify-center hover:bg-neutral-300 dark:hover:bg-neutral-600"
+      className="rounded-12 bg-secondary flex size-12.5 items-center justify-center not-focus-visible:hover:bg-neutral-300 dark:not-focus-visible:hover:bg-neutral-600 dark:focus-visible:bg-neutral-600"
       onClick={() => changeTheme(theme === "light" ? "dark" : "light")}
     >
       {theme === "light" ? <Moon /> : <Sun />}
