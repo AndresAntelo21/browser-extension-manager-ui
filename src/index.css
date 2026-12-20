@@ -134,13 +134,13 @@
   button {
     cursor: pointer;
   }
-  button:focus-visible {
+  button:is(:focus-visible, .filter-tab:focus) {
     outline: 2px solid var(--color-red-400);
     outline-offset: 2px;
   }
 }
 
 /* The focus ring replaces each control's resting shadow and inset border. */
-button:focus-visible {
+button:is(:focus-visible, .filter-tab:focus) {
   box-shadow: 0 0 0 2px var(--focus-gap, var(--color-primary));
 }
